@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>I Miss U Dani 💌</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top left, #ffb6c1, #ff99aa, #ffc0cb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+  .envelope-wrapper {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    cursor: pointer;
+    perspective: 1000px;
+  }
+  .envelope {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #ff8fa3;
+    border-radius: 6px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+    transition: transform 1s ease;
+  }
+  .flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 50%;
+    background: #ff7792;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+  }
+  .letter {
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%; height: 70%;
+    background: #fff;
+    border-radius: 8px;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(255, 0, 90, 0.2);
+    color: #ff4b6e;
+    font-size: 1.2em;
+    transition: all 1s ease;
+    z-index: 2;
+    opacity: 0;
+  }
+  .letter p {
+    margin: 10px 0;
+  }
+  .heart {
+    color: #ff4b6e;
+    font-size: 1.5em;
+  }
+  .open .flap {
+    transform: rotateX(-180deg);
+  }
+  .open .letter {
+    top: 50%;
+    opacity: 1;
+  }
+  .open .envelope {
+    box-shadow: 0 0 25px rgba(255, 0, 100, 0.4);
+  }
+  .heart-float {
+    position: absolute;
+    font-size: 24px;
+    color: #ff4b6e;
+    animation: float 3s ease-in infinite;
+    opacity: 0.8;
+  }
+  @keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="envelope-wrapper" onclick="openEnvelope()">
+  <div class="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <p>I miss u, <strong>Dani</strong> <span class="heart">💗</span></p>
+      <p>From <strong>Reg</strong></p>
+    </div>
+  </div>
+</div>
+<audio id="song">
+  <source src="https://cdn.pixabay.com/download/audio/2023/02/28/audio_407a872f03.mp3?filename=lofi-guitar-intro-14083.mp3" type="audio/mpeg" />
+</audio>
+<script>
+  let opened = false;
+  function openEnvelope() {
+    if (!opened) {
+      document.querySelector('.envelope-wrapper').classList.add('open');
+      document.getElementById('song').play();
+      opened = true;
+      spawnHearts();
+    }
+  }
+  function spawnHearts() {
+    for (let i = 0; i < 12; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-float');
+      heart.textContent = '💗';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 2 + Math.random() * 2 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+  }
+</script>
+</body>
+</html>
